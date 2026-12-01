@@ -24,6 +24,15 @@ in
   inherit package;
   unwrapped = self.packages.${system}.unwrapped;
 
+  material-you-view = pkgs.runCommandLocal "rofi-material-you-check-view" {
+    nativeBuildInputs = [ pkgs.xvfb-run pkgs.xdotool ];
+    FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
+  } ''
+    export HOME=$TMPDIR
+    timeout 30s xvfb-run -a bash ${../test/material-you-view.sh} ${package}/bin/rofi
+    touch $out
+  '';
+
   palette-dark = validate "palette-dark" (mkTheme {
     inherit package;
     palette = mkPalette { };

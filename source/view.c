@@ -810,6 +810,35 @@ static void _rofi_view_reload_row(RofiViewState *state) {
   rofi_view_reload_message_bar(state);
 }
 
+static void rofi_view_update_filter_widgets(RofiViewState *state) {
+  if (state->clear_query) {
+    widget_set_enabled(WIDGET(state->clear_query),
+                       state->text && state->text->text[0] != '\0');
+  }
+  if (state->empty_text == NULL) {
+    return;
+  }
+
+  widget *empty = WIDGET(state->empty_text);
+  gboolean show_empty = state->filtered_lines == 0 &&
+                        !widget_enabled(WIDGET(state->mesg_box));
+  if (show_empty) {
+    gboolean empty_list = state->num_lines == 0;
+    const char *label = rofi_theme_get_string(
+        empty, empty_list ? "empty-text" : "no-results-text",
+        empty_list ? "No items to show" : "No matching results");
+    textbox_text(state->empty_text, label);
+  }
+  if (show_empty != widget_enabled(empty)) {
+    widget *list = WIDGET(state->list_view);
+    if (list) {
+      widget_set_enabled(
+          list, !show_empty && rofi_theme_get_boolean(list, "enabled", TRUE));
+    }
+    widget_set_enabled(empty, show_empty);
+  }
+}
+
 static gboolean rofi_view_refilter_real(RofiViewState *state) {
   CacheState.refilter_timeout = 0;
   CacheState.refilter_timeout_count = 0;
@@ -931,6 +960,7 @@ static gboolean rofi_view_refilter_real(RofiViewState *state) {
     textbox_text(state->tb_total_rows, r);
     g_free(r);
   }
+  rofi_view_update_filter_widgets(state);
   TICK_N("Update filter lines");
 
   if (config.auto_select == TRUE && state->filtered_lines == 1 &&
@@ -1592,12 +1622,10 @@ WidgetTriggerActionResult textbox_button_trigger_action(
   case MOUSE_CLICK_DOWN: {
     const char *type = rofi_theme_get_string(wid, "action", NULL);
     if (type) {
-      if (state->list_view) {
-        (state->selected_line) =
-            state->line_map[listview_get_selected(state->list_view)];
-      } else {
-        (state->selected_line) = UINT32_MAX;
-      }
+      unsigned int selected = listview_get_selected(state->list_view);
+      state->selected_line = state->list_view && selected < state->filtered_lines
+                                 ? state->line_map[selected]
+                                 : UINT32_MAX;
       guint id = key_binding_get_action_from_name(type);
       if (id != UINT32_MAX) {
         rofi_view_trigger_global_action(id);
@@ -1765,6 +1793,18 @@ static void rofi_view_add_widget(RofiViewState *state, widget *parent_widget,
     container_add(state->mesg_box, WIDGET(state->mesg_tb));
     rofi_view_reload_message_bar(state);
     box_add((box *)parent_widget, WIDGET(state->mesg_box), FALSE);
+  } else if (strcmp(name, "textbox-empty") == 0) {
+    if (state->empty_text != NULL) {
+      g_error("Empty result widget can only be added once to the layout.");
+      return;
+    }
+    textbox *t = textbox_create(parent_widget, WIDGET_TYPE_TEXTBOX_TEXT, name,
+                                TB_AUTOHEIGHT | TB_WRAP, NORMAL, "", 0, 0);
+    if (widget_enabled(WIDGET(t))) {
+      state->empty_text = t;
+      widget_disable(WIDGET(t));
+    }
+    box_add((box *)parent_widget, WIDGET(t), FALSE);
   }
   /**
    * LISTVIEW
@@ -1809,6 +1849,11 @@ static void rofi_view_add_widget(RofiViewState *state, widget *parent_widget,
       widget_set_trigger_action_handler(
           WIDGET(state->modes[j]), textbox_sidebar_modes_trigger_action, state);
     }
+    if (state->num_modes < 2 &&
+        rofi_theme_get_boolean(WIDGET(state->sidebar_bar), "hide-single-mode",
+                               FALSE)) {
+      widget_disable(WIDGET(state->sidebar_bar));
+    }
   } else if (g_ascii_strcasecmp(name, "overlay") == 0) {
     state->overlay = textbox_create(
         WIDGET(parent_widget), WIDGET_TYPE_TEXTBOX_TEXT, "overlay",
@@ -1827,6 +1872,15 @@ static void rofi_view_add_widget(RofiViewState *state, widget *parent_widget,
                                       state);
   } else if (g_ascii_strncasecmp(name, "icon", 4) == 0) {
     icon *t = icon_create(parent_widget, name);
+    if (strcmp(name, "icon-clear") == 0 && widget_enabled(WIDGET(t)) &&
+        rofi_theme_get_boolean(WIDGET(t), "hide-empty-query", FALSE)) {
+      if (state->clear_query != NULL) {
+        g_error("Query clear icon can only be added once to the layout.");
+        return;
+      }
+      state->clear_query = t;
+      widget_disable(WIDGET(t));
+    }
     /* small hack to make it clickable */
     const char *type = rofi_theme_get_string(WIDGET(t), "action", NULL);
     if (type) {
@@ -1915,6 +1969,13 @@ RofiViewState *rofi_view_create(Mode *sw, const char *input,
                            (const char *)iter->data);
     }
     g_list_free_full(list, g_free);
+  }
+
+  if (state->prompt && state->num_modes > 1 &&
+      widget_enabled(WIDGET(state->sidebar_bar)) &&
+      rofi_theme_get_boolean(WIDGET(state->prompt), "hide-with-mode-switcher",
+                             FALSE)) {
+    widget_disable(WIDGET(state->prompt));
   }
 
   if (state->text && input) {

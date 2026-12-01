@@ -4,5 +4,6 @@
  * rofi -show drun -theme material-you-grid
  */
 @import "material-you/material-you-dark.rasinc"
+@import "material-you/material-you-base.rasinc"
 @import "material-you/material-you-grid.rasinc"
-?import "~/.config/rofi/material-you/colors.rasi"
+?import "material-you/colors.rasi"

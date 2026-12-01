@@ -424,6 +424,7 @@ install_data(
 # Material You: shared theme parts, palette generator and matugen template.
 install_data(
     'themes/material-you/material-you-base.rasinc',
+    'themes/material-you/material-you-components.rasinc',
     'themes/material-you/material-you-grid.rasinc',
     'themes/material-you/material-you-dark.rasinc',
     'themes/material-you/material-you-light.rasinc',

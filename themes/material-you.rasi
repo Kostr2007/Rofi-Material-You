@@ -8,4 +8,4 @@
  */
 @import "material-you/material-you-dark.rasinc"
 @import "material-you/material-you-base.rasinc"
-?import "~/.config/rofi/material-you/colors.rasi"
+?import "material-you/colors.rasi"

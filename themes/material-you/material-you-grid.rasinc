@@ -1,59 +1,83 @@
-/**
- * Material You for rofi: app grid layout, in the style of the Android
- * launcher. Icons sit in M3 Expressive shapes that morph and spin when
- * selected.
- */
-@import "material-you-base.rasinc"
-
+/* App grid layout. Its results share the same search and status components. */
 window {
-    width:                780px;
-    open-animation:       "slide-up";
-    open-animation-distance: 48px;
-}
-
-mainbox {
-    padding:              16px;
-    spacing:              16px;
-    children:             [ inputbar, listview ];
+    width: 820px;
+    open-animation: "slide-up";
+    open-animation-distance: 16px;
 }
 
 listview {
-    columns:              5;
-    lines:                3;
-    spacing:              6px;
-    fixed-columns:        true;
-    flow:                 horizontal;
-    entrance-stagger:     18;
-    entrance-distance:    24px;
+    columns: 5;
+    lines: 3;
+    spacing: 6px;
+    fit-rows: true;
+    fixed-columns: true;
+    flow: horizontal;
 }
 
 element {
-    orientation:          vertical;
-    padding:              14px 6px 10px 6px;
-    spacing:              8px;
-    border-radius:        @shape-extra-large;
+    orientation: vertical;
+    padding: 10px 6px 9px;
+    spacing: 6px;
+    border-radius: @shape-medium;
 }
 
-element selected.normal {
-    background-color:     @secondary-container;
-    border-radius:        @shape-extra-large;
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    border-radius: @shape-large;
 }
 
 element-icon {
-    size:                 64px;
-    horizontal-align:     0.5;
-    shape:                "squircle";
-    shape-color:          @surface-container-highest;
-    icon-scale:           0.62;
+    size: 60px;
+    horizontal-align: 0.5;
+    shape: "squircle";
+    shape-color: @surface-container-high;
+    icon-scale: 0.64;
 }
 
 element-icon selected {
-    shape:                "cookie-12";
-    shape-color:          @primary-container;
-    shape-rotation:       45;
-    icon-scale:           0.72;
+    shape: "cookie-9";
+    shape-color: @primary;
+    shape-rotation: 12;
+    icon-scale: 0.72;
 }
 
 element-text {
-    horizontal-align:     0.5;
+    horizontal-align: 0.5;
+}
+
+@media (max-width: 900px) {
+    window {
+        width: 94%;
+    }
+}
+
+@media (max-width: 690px) {
+    listview {
+        columns: 4;
+    }
+    element-icon {
+        size: 52px;
+    }
+}
+
+@media (max-width: 470px) {
+    listview {
+        columns: 3;
+    }
+    element-icon {
+        size: 44px;
+    }
+}
+
+@media (max-height: 700px) {
+    listview {
+        lines: 3;
+    }
+}
+
+@media (max-height: 540px) {
+    listview {
+        lines: 2;
+    }
 }
