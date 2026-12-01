@@ -9,7 +9,6 @@
     shape-medium: 14px;
     shape-full: 999px;
     panel-color: @surface-container-low;
-    results-color: @surface-container-lowest;
 
     background-color: transparent;
     border-color: @outline-variant;
@@ -147,7 +146,7 @@ error-message textbox {
 textbox-empty {
     padding: 38px 16px;
     border-radius: @shape-large;
-    background-color: @results-color;
+    background-color: @surface-container;
     text-color: @on-surface-variant;
     font: @font-title;
     horizontal-align: 0.5;
@@ -159,8 +158,7 @@ textbox-empty {
 listview {
     padding: 6px;
     spacing: 3px;
-    border-radius: @shape-large;
-    background-color: @results-color;
+    background-color: transparent;
     cycle: true;
     scrollbar: false;
 
