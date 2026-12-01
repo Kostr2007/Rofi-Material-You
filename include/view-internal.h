@@ -79,6 +79,10 @@ struct RofiViewState {
   container *mesg_box;
   /** #textbox containing the message entry */
   textbox *mesg_tb;
+  /** Optional #textbox for an empty list or a search without matches. */
+  textbox *empty_text;
+  /** Optional clear button that is only visible with a query. */
+  icon *clear_query;
 
   /** Array with the levenshtein distance for each element. */
   int *distance;

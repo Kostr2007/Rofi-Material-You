@@ -280,14 +280,30 @@ element-icon selected {
 
 | Тема | Описание |
 |---|---|
-| `material-you` | Лаунчер: поиск в стиле M3 search bar (пилюля с чипом-подсказкой), вкладки режимов с индикатором, список с пилюлей-индикатором, иконки на круглой подложке, которые при выделении становятся `cookie-9` цвета `@primary` и поворачиваются. Тёмная схема. |
+| `material-you` | Тёмный список с тональным полем поиска, очисткой запроса и подвижным индикатором выделения. |
 | `material-you-light` | То же в светлой схеме. |
-| `material-you-grid` | Сетка 5 × 3, как в лаунчере Android: иконки 64px на `squircle`, при выделении — `cookie-12`, окно выезжает снизу (`slide-up`). |
+| `material-you-grid` | Тёмная сетка приложений. На узких экранах число столбцов уменьшается с пяти до четырёх или трёх. Подложка выбранной иконки плавно меняет форму. |
 | `material-you-grid-light` | Сетка в светлой схеме. |
 
-| `material-you` | `material-you-light` | `material-you-grid` (палитра из зелёных обоев) |
+| `material-you` | `material-you-light` | `material-you-grid` |
 |---|---|---|
-| ![dark](screenshots/dark.png) | ![light](screenshots/light.png) | ![grid](screenshots/grid.png) |
+| ![Тёмный список](screenshots/expressive-dark.png) | ![Светлый список](screenshots/expressive-light.png) | ![Сетка](screenshots/expressive-grid.png) |
+
+Поле поиска показывает кнопку очистки, когда введён текст. При нескольких режимах доступны вкладки,
+а при одном имя режима помещается в поле поиска. Если совпадений нет, вместо списка появляется
+сообщение, которое можно локализовать в теме. Сообщения самого режима, например от скрипта dmenu,
+отображаются в отдельном блоке.
+
+Эти свойства можно использовать в других темах. Они работают при явном подключении:
+
+| Свойство | Виджет | Поведение |
+|---|---|---|
+| `no-results-text`, `empty-text` | `textbox-empty` | Текст для запроса без совпадений и для режима без элементов. Добавьте виджет рядом с `listview`. |
+| `symbol` | `icon-*` | Встроенная лупа (`"search"`) или крестик (`"close"`). Цвет задаёт `text-color`. |
+| `hide-empty-query` | `icon-clear` | Показывает иконку только при непустом запросе. Сочетается с `action: "kb-clear-line"`. |
+| `hide-single-mode` | `mode-switcher` | Скрывает переключатель, когда режим один. |
+| `hide-with-mode-switcher` | `prompt` | Скрывает имя режима, когда виден переключатель с несколькими режимами. |
+| `fit-rows` | `listview` | В динамической горизонтальной сетке с фиксированным числом столбцов высота следует за фактическим числом строк. |
 
 Файлы:
 
@@ -298,15 +314,17 @@ themes/
 ├── material-you-grid.rasi
 ├── material-you-grid-light.rasi
 └── material-you/
-    ├── material-you-base.rasinc   все компоненты (шрифт, формы, отступы, анимации)
+    ├── material-you-components.rasinc  поиск, переключатель, результаты и статусы
+    ├── material-you-base.rasinc        настройки и раскладка списка
     ├── material-you-grid.rasinc   раскладка сетки поверх base
     ├── material-you-dark.rasinc   базовая палитра M3 (сид #6750A4), тёмная
     └── material-you-light.rasinc  то же, светлая
 ```
 
-Каждая тема в конце делает `?import "~/.config/rofi/material-you/colors.rasi"`. `?import` —
-необязательный импорт: если файла нет, используется встроенная палитра (в этом форке отсутствующий
-необязательный импорт больше не пишет предупреждение в консоль).
+Каждая тема подхватывает `material-you/colors.rasi` из каталога конфигурации rofi.
+`rofi-myou apply` записывает его в `$XDG_CONFIG_HOME/rofi/material-you/colors.rasi`,
+обычно это `~/.config/rofi/material-you/colors.rasi`. Если файла ещё нет, используется
+встроенная палитра.
 
 В теме используются переменные формы M3: `@shape-extra-large` (28px), `@shape-large` (16px),
 `@shape-medium` (12px), `@shape-full` (пилюля), и шрифты `@font`, `@font-title`.
@@ -319,6 +337,10 @@ themes/
 window { width: 720px; open-animation: "expand"; }
 element-icon selected { shape: "clover-4"; shape-rotation: 45; }
 listview { lines: 9; scrollbar: true; }
+textbox-empty {
+    no-results-text: "Ничего не найдено";
+    empty-text: "Здесь пока пусто";
+}
 ```
 
 ## 7. Цветовые роли и палитра

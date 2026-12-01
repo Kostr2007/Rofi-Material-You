@@ -1,23 +1,26 @@
 # Rofi Material You
 
-Material You (Material 3 Expressive) для [rofi](https://github.com/davatorium/rofi): пружинистые
-анимации, «живой» индикатор выделения, формы M3 Expressive для иконок и палитра, сгенерированная
-из обоев. Идеи и токены взяты из [M3E](https://matraic.github.io/m3e/#/getting-started/overview.html)
-и Material 3 и перенесены в сам движок отрисовки rofi. Подключается к NixOS через flake.
+Лаунчер на базе rofi с динамической палитрой из обоев и интерфейсом в духе
+[Material 3 Expressive](https://design.google/library/expressive-material-design-google-research).
+Список и сетка используют общие компоненты поиска и выделения. Пружины, формы иконок и
+состояние поиска отрисовывает сам rofi. Через Nix flake доступны пакет, overlay и модули
+для Home Manager и NixOS.
 
-*Material You for rofi: spring animations, a stretchy selection indicator, Material 3 Expressive
-shapes and palettes generated from your wallpaper, built into rofi itself. Ships as a Nix flake
-(package, home-manager and NixOS modules).*
+*A Material 3 Expressive launcher built on rofi. It has list and grid layouts, wallpaper-derived
+color, native spring motion and a search state you can clear with one click. Ships as a Nix flake
+with a package, overlay, and Home Manager and NixOS modules.*
 
-![motion](docs/screenshots/motion.gif)
+![Лаунчер, поиск и навигация с клавиатуры](docs/screenshots/expressive-motion.gif)
 
-| Тёмная | Светлая | Сетка приложений (палитра из зелёных обоев) |
-|---|---|---|
-| ![dark](docs/screenshots/dark.png) | ![light](docs/screenshots/light.png) | ![grid](docs/screenshots/grid.gif) |
+| Тёмный список | Светлый список |
+|---|---|
+| ![Тёмная тема](docs/screenshots/expressive-dark.png) | ![Светлая тема](docs/screenshots/expressive-light.png) |
+
+[Сетка приложений](docs/screenshots/expressive-grid.png) · [Поиск без совпадений](docs/screenshots/expressive-empty.png) · [Сравнение версий](docs/screenshots/expressive-comparison.png)
 
 **Это изменённая версия rofi.** Она распространяется под той же лицензией MIT (см. [COPYING](COPYING)),
-все уведомления об авторских правах rofi сохранены. Изменения сделаны в октябре 2026 года
-[kostr2007](https://github.com/Kostr2007) с помощью ИИ-ассистента (Claude) и перечислены ниже.
+все уведомления об авторских правах rofi сохранены. Первую версию форка подготовил
+[Kostr2007](https://github.com/Kostr2007) в октябре 2026 года с помощью Claude.
 Исходный rofi: [davatorium/rofi](https://github.com/davatorium/rofi), импортирован с коммита
 `1ad1df6` (2.0.0-dev).
 
@@ -39,7 +42,7 @@ shapes and palettes generated from your wallpaper, built into rofi itself. Ships
 | **Ripple** | Волна от точки клика по элементу (состояние «pressed» Material). |
 | **Elevation** | Мягкие тени по токенам высоты M3 (уровни 0–5) для любого виджета. |
 | **Мелочи** | Курсор плавно скользит и мигает с затуханием, ползунок прокрутки на пружине, плавная смена цвета текста между состояниями. |
-| **Темы** | `material-you`, `material-you-light` (поиск в стиле M3 search bar, вкладки, список) и `material-you-grid`, `material-you-grid-light` (сетка как в лаунчере Android). Цвета — роли M3 (`@primary`, `@surface-container`, …). |
+| **Темы** | `material-you`, `material-you-light`, `material-you-grid` и `material-you-grid-light`. Единое поле поиска с очисткой, адаптивная сетка, состояние без совпадений и вкладки для нескольких режимов. Тональные поверхности и выделение используют роли Material 3. |
 | **Палитра из обоев** | `rofi-myou apply ~/wall.jpg` генерирует роли через [matugen](https://github.com/InioX/matugen) (алгоритм HCT, те же схемы, что у остального рабочего стола) и пишет их в `~/.config/rofi/material-you/colors.rasi`, который подхватывают все темы. Есть шаблон для matugen. |
 | **Nix flake** | Пакет, overlay, модули home-manager и NixOS, проверки `nix flake check`. Палитра может собираться при сборке, браться из Material-You-Terminal или обновляться на лету при смене обоев. |
 

@@ -1,0 +1,260 @@
+/* Shared Material 3 components. Layouts can supply their own palette, fonts,
+ * panel shape and window position without changing the controls. */
+* {
+    font: "Roboto, Noto Sans, sans-serif 12";
+    font-title: "Roboto, Noto Sans, sans-serif Medium 12";
+    font-small: @font;
+    shape-extra-large: 30px;
+    shape-large: 22px;
+    shape-medium: 14px;
+    shape-full: 999px;
+    panel-color: @surface-container-low;
+    results-color: @surface-container-lowest;
+
+    background-color: transparent;
+    border-color: @outline-variant;
+    text-color: @on-surface;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    location: center;
+    anchor: center;
+    padding: 20px;
+    background-color: transparent;
+    open-animation: "scale";
+    open-animation-spring: "spatial-fast";
+    open-animation-scale: 0.96;
+}
+
+mainbox {
+    padding: 18px;
+    spacing: 12px;
+    border: 1px;
+    border-radius: @shape-extra-large;
+    background-color: @panel-color;
+    elevation: 3;
+    shadow-color: @shadow;
+    children: [ inputbar, mode-switcher, message, textbox-empty, listview ];
+}
+
+inputbar {
+    padding: 3px 8px 3px 16px;
+    spacing: 10px;
+    border: 1px;
+    border-radius: @shape-full;
+    background-color: @surface-container-high;
+    children: [ icon-search, entry, overlay, prompt, icon-clear ];
+}
+
+icon-search {
+    expand: false;
+    symbol: "search";
+    size: 24px;
+    text-color: @primary;
+    vertical-align: 0.5;
+}
+
+entry {
+    padding: 14px 0;
+    placeholder: "Search";
+    placeholder-color: @on-surface-variant;
+    text-color: @on-surface;
+    cursor: text;
+    cursor-color: @primary;
+    cursor-width: 2px;
+    cursor-animation: true;
+    vertical-align: 0.5;
+}
+
+prompt {
+    padding: 6px 12px;
+    border-radius: @shape-full;
+    background-color: @surface-container;
+    text-color: @on-surface-variant;
+    font: @font-small;
+    hide-with-mode-switcher: true;
+    vertical-align: 0.5;
+}
+
+icon-clear {
+    expand: false;
+    padding: 9px;
+    symbol: "close";
+    size: 18px;
+    text-color: @on-surface-variant;
+    vertical-align: 0.5;
+    cursor: pointer;
+    action: "kb-clear-line";
+    hide-empty-query: true;
+}
+
+overlay {
+    padding: 4px 8px;
+    border-radius: @shape-full;
+    background-color: @tertiary-container;
+    text-color: @on-tertiary-container;
+    font: @font-small;
+    vertical-align: 0.5;
+}
+
+mode-switcher {
+    hide-single-mode: true;
+    padding: 3px;
+    spacing: 3px;
+    border-radius: @shape-full;
+    background-color: @surface-container;
+    selection-indicator: true;
+    selection-indicator-spring: "spatial-fast";
+}
+
+button {
+    padding: 6px 8px;
+    border-radius: @shape-full;
+    text-color: @on-surface-variant;
+    horizontal-align: 0.5;
+    cursor: pointer;
+    color-animation: true;
+}
+
+button selected {
+    background-color: @secondary-container;
+    text-color: @on-secondary-container;
+}
+
+message {
+    padding: 12px 16px;
+    border-radius: @shape-medium;
+    background-color: @tertiary-container;
+}
+
+message textbox {
+    text-color: @on-tertiary-container;
+}
+
+error-message {
+    padding: 20px;
+    border-radius: @shape-extra-large;
+    background-color: @error-container;
+}
+
+error-message textbox {
+    text-color: @on-error-container;
+}
+
+textbox-empty {
+    padding: 38px 16px;
+    border-radius: @shape-large;
+    background-color: @results-color;
+    text-color: @on-surface-variant;
+    font: @font-title;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    no-results-text: "No matches";
+    empty-text: "No items to show";
+}
+
+listview {
+    padding: 6px;
+    spacing: 3px;
+    border-radius: @shape-large;
+    background-color: @results-color;
+    cycle: true;
+    scrollbar: false;
+
+    selection-indicator: true;
+    selection-indicator-stretch: true;
+    selection-indicator-spring: "spatial-fast";
+    entrance-animation: true;
+    entrance-stagger: 15;
+    entrance-distance: 8px;
+    ripple: true;
+}
+
+scrollbar {
+    margin: 4px 3px 4px 8px;
+    handle-width: 4px;
+    handle-color: @outline;
+    handle-rounded-corners: true;
+    handle-animation: true;
+}
+
+element {
+    padding: 5px 14px 5px 8px;
+    spacing: 12px;
+    border-radius: @shape-medium;
+    cursor: pointer;
+}
+
+element normal.normal,
+element alternate.normal,
+element normal.active,
+element alternate.active,
+element normal.urgent,
+element alternate.urgent {
+    background-color: transparent;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    border-radius: @shape-full;
+}
+
+element selected.normal {
+    background-color: @secondary-container;
+}
+
+element selected.active {
+    background-color: @tertiary-container;
+}
+
+element selected.urgent {
+    background-color: @error-container;
+}
+
+element-icon {
+    size: 40px;
+    vertical-align: 0.5;
+    shape: "circle";
+    shape-color: transparent;
+    shape-spring: "spatial-fast";
+    icon-scale: 0.76;
+}
+
+element-icon selected {
+    shape: "squircle";
+    shape-color: @primary-container;
+    icon-scale: 0.82;
+}
+
+element-text {
+    text-color: @on-surface;
+    vertical-align: 0.5;
+    highlight: bold;
+    color-animation: true;
+}
+
+element-text selected.normal {
+    text-color: @on-secondary-container;
+}
+
+element-text normal.active,
+element-text alternate.active {
+    text-color: @tertiary;
+}
+
+element-text selected.active {
+    text-color: @on-tertiary-container;
+}
+
+element-text normal.urgent,
+element-text alternate.urgent {
+    text-color: @error;
+}
+
+element-text selected.urgent {
+    text-color: @on-error-container;
+}

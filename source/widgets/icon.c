@@ -54,8 +54,13 @@ struct _icon {
 
   double yalign, xalign;
 
-  // Source surface.
+  // Source surface or built-in line symbol.
   cairo_surface_t *icon;
+  enum {
+    ICON_SYMBOL_NONE,
+    ICON_SYMBOL_SEARCH,
+    ICON_SYMBOL_CLOSE,
+  } symbol;
 
   /** Material You: shape behind (or around) the icon. */
   struct {
@@ -165,6 +170,33 @@ static const RofiShape *icon_shape_update(icon *b, RofiShape *buffer,
   return buffer;
 }
 
+static void icon_draw_symbol(icon *b, cairo_t *draw, double x, double y,
+                             double size) {
+  if (size <= 0.0) {
+    return;
+  }
+  cairo_save(draw);
+  cairo_translate(draw, x, y);
+  cairo_scale(draw, size / 24.0, size / 24.0);
+  cairo_set_line_width(draw, 2.0);
+  cairo_set_line_cap(draw, CAIRO_LINE_CAP_ROUND);
+  cairo_set_source_rgb(draw, 0, 0, 0);
+  rofi_theme_get_color(WIDGET(b), "text-color", draw);
+  cairo_new_path(draw);
+  if (b->symbol == ICON_SYMBOL_SEARCH) {
+    cairo_arc(draw, -1.7, -1.7, 6.0, 0, 2.0 * G_PI);
+    cairo_move_to(draw, 2.6, 2.6);
+    cairo_line_to(draw, 8.3, 8.3);
+  } else {
+    cairo_move_to(draw, -6.0, -6.0);
+    cairo_line_to(draw, 6.0, 6.0);
+    cairo_move_to(draw, 6.0, -6.0);
+    cairo_line_to(draw, -6.0, 6.0);
+  }
+  cairo_stroke(draw);
+  cairo_restore(draw);
+}
+
 static void icon_draw(widget *wid, cairo_t *draw) {
   icon *b = (icon *)wid;
 
@@ -184,7 +216,8 @@ static void icon_draw(widget *wid, cairo_t *draw) {
                     (content_h - shape_size) * b->yalign + shape_size / 2.0;
   // No shape for rows without an icon (run, ssh, ...), it would be an empty
   // blob.
-  gboolean has_image = (b->icon != NULL || b->icon_fetch_id > 0);
+  gboolean has_image = b->icon != NULL || b->icon_fetch_id > 0 ||
+                       b->symbol != ICON_SYMBOL_NONE;
   if (shape != NULL && shape_color.alpha > 0.0 && has_image) {
     cairo_save(draw);
     cairo_set_source_rgba(draw, shape_color.red, shape_color.green,
@@ -195,7 +228,13 @@ static void icon_draw(widget *wid, cairo_t *draw) {
     cairo_restore(draw);
   }
 
-  // If no icon is loaded. quit.
+  if (b->symbol != ICON_SYMBOL_NONE) {
+    double size = MIN(shape_size, b->size) * b->scale.value;
+    icon_draw_symbol(b, draw, shape_cx, shape_cy, size);
+    return;
+  }
+
+  // If no icon is loaded, quit.
   if (b->icon == NULL && b->icon_fetch_id > 0) {
     b->icon = rofi_icon_fetcher_get(b->icon_fetch_id);
     if (b->icon) {
@@ -295,8 +334,14 @@ icon *icon_create(widget *parent, const char *name) {
 
   b->squared = rofi_theme_get_boolean(WIDGET(b), "squared", TRUE);
 
+  const char *symbol = rofi_theme_get_string(WIDGET(b), "symbol", NULL);
+  if (g_strcmp0(symbol, "search") == 0) {
+    b->symbol = ICON_SYMBOL_SEARCH;
+  } else if (g_strcmp0(symbol, "close") == 0) {
+    b->symbol = ICON_SYMBOL_CLOSE;
+  }
   const char *filename = rofi_theme_get_string(WIDGET(b), "filename", NULL);
-  if (filename) {
+  if (filename && b->symbol == ICON_SYMBOL_NONE) {
     b->icon_fetch_id = rofi_icon_fetcher_query(filename, b->size);
   }
   b->yalign = rofi_theme_get_double(WIDGET(b), "vertical-align", 0.5);

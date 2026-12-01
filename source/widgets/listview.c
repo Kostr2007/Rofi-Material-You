@@ -101,6 +101,7 @@ struct _listview {
   unsigned int menu_columns;
   unsigned int fixed_num_lines;
   unsigned int dynamic;
+  gboolean fit_rows;
   unsigned int eh;
   unsigned int reverse;
   gboolean require_input;
@@ -1001,6 +1002,7 @@ listview *listview_create(widget *parent, const char *name,
   lv->fixed_num_lines = rofi_theme_get_boolean(WIDGET(lv), "fixed-height",
                                                config.fixed_num_lines);
   lv->dynamic = rofi_theme_get_boolean(WIDGET(lv), "dynamic", TRUE);
+  lv->fit_rows = rofi_theme_get_boolean(WIDGET(lv), "fit-rows", FALSE);
   lv->reverse = rofi_theme_get_boolean(WIDGET(lv), "reverse", reverse);
   lv->pack_direction =
       rofi_theme_get_orientation(WIDGET(lv), "flow", ROFI_ORIENTATION_VERTICAL);
@@ -1289,7 +1291,10 @@ static int listview_get_desired_height(widget *wid,
   int h = lv->menu_lines;
   if (!(lv->fixed_num_lines)) {
     if (lv->dynamic) {
-      h = MIN(lv->menu_lines, lv->req_elements);
+      unsigned int columns = lv->fit_rows ? MAX(1U, lv->menu_columns) : 1;
+      unsigned int rows =
+          lv->req_elements / columns + (lv->req_elements % columns != 0);
+      h = MIN(lv->menu_lines, rows);
     } else {
       h = MIN(lv->menu_lines, lv->max_displayed_lines);
     }
