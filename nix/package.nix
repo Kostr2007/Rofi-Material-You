@@ -37,7 +37,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rofi-material-you-unwrapped";
-  version = "2.0.0-unstable-2026-10-01-my1.1.0";
+  version = "2.0.0-unstable-2026-10-01-my1.1.1";
 
   src = lib.fileset.toSource {
     root = ../.;
