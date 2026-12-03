@@ -1,4 +1,10 @@
+![Material You / Лаунчер приложений](docs/material-you-suite.svg)
+
 # Rofi Material You
+
+> **Лаунчер приложений** · Поиск, сетка и список с палитрой из обоев и пружинными переходами.
+
+[Быстрый старт](#быстрый-старт) · [Установка через Nix flake](#установка-через-nix-flake) · [Известные ограничения](#известные-ограничения)
 
 Лаунчер на базе rofi с динамической палитрой из обоев и интерфейсом в духе
 [Material 3 Expressive](https://design.google/library/expressive-material-design-google-research).
@@ -551,3 +557,11 @@ preferred location for discussions.
 ## Star History
 
 [![Star History Chart](https://star-history.dera.page/svg?repos=davatorium/rofi&legend=bottom-right)](https://star-history.dera.page/davatorium/rofi?legend=bottom-right)
+
+## Экосистема Material You
+
+Связанные части рабочего стола, которые можно подключать отдельно.
+
+[Material-You-Terminal](https://github.com/Kostr2007/Material-You-Terminal) · палитра терминала  
+[Wallpaper-MY](https://github.com/Kostr2007/Wallpaper-MY) · генератор обоев  
+[Wallpaper-Parallax-i3](https://github.com/Kostr2007/Wallpaper-Parallax-i3) · движение обоев
